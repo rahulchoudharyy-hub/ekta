@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shivu from Ekta ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff8fab; --light-pink: #ffe5ec; --dark-pink: #fb6f92;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--light-pink); overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        .screen {
+            position: absolute; width: 90%; max-width: 400px; height: 85vh;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px);
+            border-radius: 30px; border: 2px solid #fff; padding: 20px;
+            display: none; flex-direction: column; align-items: center; text-align: center;
+            box-shadow: 0 15px 35px rgba(251, 111, 146, 0.2); animation: fadeIn 0.6s ease;
+        }
+        .active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--dark-pink); font-size: 2.5rem; margin-bottom: 10px; }
+        p { color: #555; font-size: 0.9rem; margin-bottom: 15px; }
+        .btn { background: var(--dark-pink); color: white; border: none; padding: 12px 28px; border-radius: 25px; cursor: pointer; margin-top: 15px; font-weight: 600; box-shadow: 0 4px 10px rgba(251, 111, 146, 0.3); transition: 0.3s; }
+        .btn:hover { transform: scale(1.05); background: var(--pink); }
+
+        /* Welcome Loader */
+        .loader-gif { width: 120px; margin-bottom: 20px; border-radius: 50%; }
+        .progress-bar { width: 70%; height: 8px; background: #eee; border-radius: 10px; overflow: hidden; margin-top: 20px; }
+        .progress-fill { width: 0%; height: 100%; background: var(--dark-pink); animation: fill 3.5s forwards; }
+        @keyframes fill { to { width: 100%; } }
+
+        /* Game Grid */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .card { width: 85px; height: 85px; background: var(--pink); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; color: transparent; transition: 0.3s; }
+        .card.flipped { background: white; color: var(--dark-pink); transform: rotateY(180deg); }
+
+        /* Photo Gallery */
+        .gallery-container { width: 100%; overflow-y: auto; padding-right: 5px; }
+        .photo-frame { width: 100%; margin-bottom: 20px; border: 8px solid white; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transform: rotate(-2deg); transition: 0.3s; }
+        .photo-frame:nth-child(even) { transform: rotate(2deg); }
+        .photo-frame img { width: 100%; display: block; border-radius: 2px; }
+
+        /* Cassette */
+        .cassette { width: 180px; height: 110px; background: #333; border-radius: 12px; position: relative; margin: 25px 0; border: 4px solid #111; }
+        .reel { width: 35px; height: 35px; background: #fff; border-radius: 50%; position: absolute; top: 32px; border: 5px dashed #777; animation: spin 2.5s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <section id="s1" class="screen active">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJmNDRycWJmYng4eGdzYnJ6Z2V6eGdzYnJ6Z2V6eGdzYnJ6Z2V6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOebdGHvq76/giphy.gif" class="loader-gif">
+        <h1>A Valentine Moment</h1>
+        <p>Creating something special for Shivu...</p>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <button class="btn" onclick="go(2)">Open Gift ➔</button>
+    </section>
+
+    <section id="s2" class="screen">
+        <h1>Will You Be My Valentine? 💖</h1>
+        <p>Ekta has a question for you, Shivu!</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExenFzNWl0eGRzZ2R6b3h0NXFjNXRkMTcxNGwzdW10Njdqb3RscW42OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQQIDxvcD4=/rUjH4Uj3F0796/giphy.gif" width="140">
+        <button class="btn" onclick="go(3)">Yes, Forever! ✨</button>
+    </section>
+
+    <section id="s3" class="screen">
+        <h1>Songs for Us 🎵</h1>
+        <div class="cassette">
+            <div class="reel" style="left: 30px;"></div>
+            <div class="reel" style="right: 30px;"></div>
+        </div>
+        <p><b>Playing:</b> Waalian (Harnoor)</p>
+        <button class="btn" onclick="go(4)">Play Our Game 🎮</button>
+    </section>
+
+    <section id="s4" class="screen">
+        <h1>Match the Emotions</h1>
+        <p>Match all pairs to see the surprise!</p>
+        <div class="grid" id="gameGrid"></div>
+        <button class="btn" id="winBtn" style="display:none;" onclick="go(5)">See Our Photos 📸</button>
+    </section>
+
+    <section id="s5" class="screen">
+        <h1>Ekta ❤️ Shivu</h1>
+        <div class="gallery-container">
+            <div class="photo-frame"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Photo 1"></div>
+            <div class="photo-frame"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Photo 2"></div>
+            <div class="photo-frame"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Photo 3"></div>
+        </div>
+        <button class="btn" onclick="go(1)">Watch Again ❤️</button>
+    </section>
+
+    <script>
+        function go(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + id).classList.add('active');
+            if(id === 4) setupGame();
+        }
+
+        function setupGame() {
+            const items = ['❤️', '💖', '💍', '❤️', '💖', '💍'];
+            items.sort(() => 0.5 - Math.random());
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            let flipped = [];
+            let matches = 0;
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = item;
+                card.onclick = () => {
+                    if(flipped.length < 2 && !card.classList.contains('flipped')) {
+                        card.classList.add('flipped');
+                        flipped.push(card);
+                        if(flipped.length === 2) {
+                            if(flipped[0].innerHTML === flipped[1].innerHTML) {
+                                matches++;
+                                flipped = [];
+                                if(matches === 3) document.getElementById('winBtn').style.display = 'block';
+                            } else {
+                                setTimeout(() => {
+                                    flipped.forEach(c => c.classList.remove('flipped'));
+                                    flipped = [];
+                                }, 800);
+                            }
+                        }
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
